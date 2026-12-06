@@ -68,9 +68,13 @@ for (const form of document.querySelectorAll("form.interest-form")) {
         signal: controller.signal,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      form.reset();
       form.hidden = true;
+      const lede = form.closest(".panel-body")?.querySelector(".panel-lede");
+      if (lede) lede.hidden = true;
       saved.hidden = false;
-      saved.focus();
+      saved.focus({ preventScroll: true });
+      form.closest(".panel")?.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch {
       setState("error", "We couldn't save your response. Please try again.");
     } finally {

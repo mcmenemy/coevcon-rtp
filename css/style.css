@@ -21,6 +21,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Keep the hidden attribute working even on elements styled with display:flex/grid */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 body {
