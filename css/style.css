@@ -280,6 +280,28 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .down { margin-top: 2.5rem; color: rgb(246 234 216 / .85); }
 .down svg { width: 24px; height: 24px; display: block; }
 
+.inspired {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  margin-top: 1.4rem;
+  padding: .55rem 1.2rem .55rem 1rem;
+  border: 1px solid rgb(235 180 141 / .6);
+  border-radius: 999px;
+  background: rgb(23 10 21 / .45);
+  backdrop-filter: blur(4px);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  letter-spacing: .02em;
+  color: var(--ink);
+  transition: border-color .2s, background-color .2s;
+}
+.inspired svg { width: 12px; height: 12px; color: var(--accent); flex: none; }
+.inspired em { font-family: var(--font-display); font-style: normal; font-weight: 600; letter-spacing: .04em; color: var(--accent-deep); }
+.inspired .arrow { font-size: 14px; color: var(--accent); transition: transform .2s; }
+.inspired:hover { border-color: var(--accent); background: rgb(235 180 141 / .12); color: var(--ink); }
+.inspired:hover .arrow { transform: translate(2px, -2px); }
+
 /* ---------- Sections ---------- */
 .section {
   max-width: var(--page);
@@ -607,6 +629,13 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .footer .caps { font-size: 10.5px; color: var(--graphite); }
 .footer .footer-cta { margin-top: 1rem; color: var(--ink); }
 .footer .footer-cta:hover { color: var(--accent); }
+.footer-inspired { margin-top: .4rem; font-size: 15px; font-style: italic; color: var(--graphite); }
+.footer-inspired a { font-style: normal; font-family: var(--font-display); font-weight: 600; color: var(--accent-deep); border-bottom: 1px solid rgb(235 180 141 / .5); }
+.footer-inspired a:hover { color: var(--accent); border-color: var(--accent); }
+.footer-social { display: inline-flex; align-items: center; gap: .6rem; margin-top: .8rem; padding: .45rem 1rem; border: 1px solid rgb(246 234 216 / .35); border-radius: 999px; background: rgb(23 10 21 / .4); color: var(--ink); transition: border-color .2s, color .2s; }
+.footer-social svg { width: 14px; height: 14px; }
+.footer .footer-social .caps { font-size: 10.5px; color: inherit; }
+.footer-social:hover { border-color: var(--accent); color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
