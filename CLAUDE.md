@@ -12,6 +12,7 @@ Plain HTML, CSS and JS. No build step, no package manager, no tests.
 
 - Preview locally: `python3 -m http.server 8000`, then open http://localhost:8000. Opening the file directly also works, but the form's `fetch` needs http.
 - Deploy: push to `main`. GitHub Pages serves the repo root (Settings → Pages → Deploy from branch → `main` / `/ (root)`). `.nojekyll` turns off Jekyll processing.
+- Domain: **coevconrtp.com**, registered at Namecheap. The `CNAME` file in the repo root sets the custom domain, so don't delete it. DNS (Namecheap → Advanced DNS) has four `A @` records pointing at GitHub Pages (185.199.108–111.153) and `CNAME www → mcmenemy.github.io.`; GitHub serves HTTPS.
 
 ## Layout
 
