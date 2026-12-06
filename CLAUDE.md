@@ -4,26 +4,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A one-page static interest site for **CoevCon RTP**, a Research Triangle Park edition of the Coevolution Conference. The visual style follows https://coevcon.com/. It is served by **GitHub Pages** from a **public** repo, so never commit secrets, personal emails or private data. Its only job is to collect people interested in attending.
+**coevconrtp.com** is a single holding page: one message ("We're in discussion to bring an official CoevCon to RTP") and one big button linking to https://coevcon.com/. All earlier CoevCon RTP branding and content (hero, tracks, sponsors, interest form) was removed while an official collaboration with CoevCon is discussed. Don't add branding or content back unless asked. The full earlier site is in git history (commit `078a86b` and before) if it needs to come back.
 
-Plain HTML, CSS and JS. No build step, no package manager, no tests.
+It's plain HTML and CSS: no build step, no JavaScript, no tests. It's served by **GitHub Pages** from a **public** repo, so never commit secrets or private data.
+
+## Files
+
+- `index.html`: the page.
+- `css/style.css`: night-sky background (`assets/stars.svg` plus radial gradients), Cinzel for the button, EB Garamond for the message (Google Fonts).
+- `CNAME`: sets the custom domain. Keep it; deleting it drops coevconrtp.com.
+- `.nojekyll`: turns off Jekyll processing.
+- `reference/` (git-ignored): coevcon.com's background images, local reference only. Never commit them.
 
 ## Commands
 
-- Preview locally: `python3 -m http.server 8000`, then open http://localhost:8000. Opening the file directly also works, but the form's `fetch` needs http.
-- Deploy: push to `main`. GitHub Pages serves the repo root (Settings → Pages → Deploy from branch → `main` / `/ (root)`). `.nojekyll` turns off Jekyll processing.
-- Domain: **coevconrtp.com**, registered at Namecheap. The `CNAME` file in the repo root sets the custom domain, so don't delete it. DNS (Namecheap → Advanced DNS) has four `A @` records pointing at GitHub Pages (185.199.108–111.153) and `CNAME www → mcmenemy.github.io.`; GitHub serves HTTPS.
+- Preview: `python3 -m http.server 8765 --bind 127.0.0.1`, then open http://127.0.0.1:8765. Port 8000 is taken by another app on this machine.
+- Deploy: push to `main`. GitHub Pages rebuilds in about a minute.
 
-## Layout
+## Domain
 
-- `index.html`: the whole page, in order: fixed header, hero (`assets/img/hero.jpg`, a generated painting of Duke Chapel in the coevcon.com style), three questions, "The Triangle" (Durham, Chapel Hill and Raleigh as arched photos), "Built in the Triangle" (a featured card for Science Corp's MEMS foundry), "The Tracks" (Neurotech, Biomaterials, Pluralism), "Sponsors" (logos in `assets/img/sponsors/`), the interest-form panel, and the footer (`assets/img/footer.jpg`, a generated Blue Ridge painting fading up into the night sky). Reusable glyphs (`#spark`, `#triangle`) are SVG `<symbol>`s at the top of `<body>`, used via `<use href>`.
-- `css/style.css`: every style lives here. Palette and fonts are CSS variables in `:root`, taken from coevcon.com (night `#170a15`, paper `#22111f`, ink `#f6ead8`, accent `#ebb48d`; Cinzel for display, EB Garamond for body, General Sans for `.caps` labels). Fonts load from Google Fonts and Fontshare.
-- `js/main.js`: toggles the header's `.scrolled` class and handles form submission.
-- `assets/img/`: web-sized copies of the photos. The large originals sit at the repo root (`duke_chapel.jpg`, `uncwell.jpg`, …) and the page doesn't use them. `durhamskyline.png` is a screenshot of third-party poster art, so keep it out of the page.
-- `reference/` (git-ignored): coevcon.com's own background images, kept locally as references for image generation only. Never move them into `assets/` or commit them, because this repo is public.
+coevconrtp.com is registered at Namecheap. DNS (Advanced DNS) has four `A @` records pointing at GitHub Pages (185.199.108–111.153) and `CNAME www → mcmenemy.github.io.`. GitHub issues the Let's Encrypt certificate, and HTTPS is enforced.
 
-## Interest form
+## Formspree
 
-GitHub Pages can't run server code, so the form posts JSON to **Formspree**. The endpoint (`https://formspree.io/f/xjyrvwae`, form "CoevCon RTP Interest List") is the `data-endpoint` attribute on `form.interest-form` in `index.html`. If it is ever reset to a `YOUR_FORM_ID` placeholder, submitting shows a "not connected" message instead of sending. Formspree stores submissions (dashboard, CSV export) and emails the form owner. The `_gotcha` field is Formspree's honeypot, and `_subject` is set in JS.
-
-To add a field, add a named input inside the form. `main.js` sends every named field through `FormData`, so the JS doesn't need to change.
+The form "CoevCon RTP Interest List" (`https://formspree.io/f/xjyrvwae`) still exists in the Formspree account, holding past submissions, but the page no longer posts to it.
