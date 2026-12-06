@@ -301,6 +301,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .inspired .arrow { font-size: 14px; color: var(--accent); transition: transform .2s; }
 .inspired:hover { border-color: var(--accent); background: rgb(235 180 141 / .12); color: var(--ink); }
 .inspired:hover .arrow { transform: translate(2px, -2px); }
+@media (max-width: 560px) { .inspired { border-radius: 1.1rem; text-align: center; font-size: 15px; max-width: 22rem; } }
 
 /* ---------- Sections ---------- */
 .section {
